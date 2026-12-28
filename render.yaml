@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: voicevault
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: VOICEVAULT_AUTH_REQUIRED
+        value: "true"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
